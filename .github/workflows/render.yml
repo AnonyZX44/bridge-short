@@ -19,8 +19,8 @@ on:
         description: "Total frames of the composition"
         default: "2025"
       concurrency:
-        description: "Parallel Chrome instances per job"
-        default: "4"
+        description: "Parallel Chrome instances per job (bench: 1 is fastest)"
+        default: "1"
 
 jobs:
   prepare:
