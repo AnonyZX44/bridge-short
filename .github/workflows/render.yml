@@ -96,6 +96,7 @@ jobs:
       - name: Concat
         run: |
           set -e
+          mkdir -p out
           ls -R segs
           : > list.txt
           for i in $(seq 0 20); do
