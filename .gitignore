@@ -1,0 +1,10 @@
+node_modules/
+out/
+.remotion/
+*.log
+.DS_Store
+*.mp4
+*.webm
+watch.py
+fetch_render.py
+*.token
