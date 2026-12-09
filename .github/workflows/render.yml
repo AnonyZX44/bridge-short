@@ -14,7 +14,7 @@ on:
         default: "veryfast"
       parts:
         description: "Number of parallel segments"
-        default: "4"
+        default: "20"
       total:
         description: "Total frames of the composition"
         default: "2025"
@@ -67,7 +67,7 @@ jobs:
             --codec h264 --crf "${{ inputs.crf }}" --scale "${{ inputs.scale }}" \
             --x264-preset "${{ inputs.preset }}" \
             --concurrency "${{ inputs.concurrency }}" --gl swangle \
-            --image-format jpeg --jpeg-quality 92 \
+            --image-format jpeg --jpeg-quality 95 \
             --timeout 600000 --muted \
             --frames "${{ matrix.frames }}"
           ls -lh out/seg_${{ matrix.idx }}.mp4

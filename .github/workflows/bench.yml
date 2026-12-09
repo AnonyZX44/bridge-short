@@ -1,0 +1,51 @@
+name: bench
+
+on:
+  workflow_dispatch:
+    inputs:
+      frames:
+        description: "Frames per test"
+        default: "12"
+      start:
+        description: "Start frame"
+        default: "300"
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install
+        run: npm install --legacy-peer-deps --no-audit --no-fund
+
+      - name: Benchmark concurrency and GL
+        run: |
+          set -e
+          mkdir -p out
+          N=${{ inputs.frames }}
+          S=${{ inputs.start }}
+          E=$((S + N - 1))
+          nproc
+          free -g | head -2
+          for combo in "swangle 1" "swangle 2" "swangle 4" "swangle 8"; do
+            set -- $combo
+            GL=$1; C=$2
+            T0=$(date +%s)
+            npx remotion render src/index.tsx BridgeShort out/b_${GL}_${C}.mp4 \
+              --codec h264 --crf 20 --scale 1 \
+              --x264-preset veryfast \
+              --concurrency "$C" --gl "$GL" \
+              --image-format jpeg --jpeg-quality 95 \
+              --timeout 600000 --muted \
+              --frames "$S-$E" > /dev/null 2>&1 || echo "FAILED $GL $C"
+            T1=$(date +%s)
+            DT=$((T1 - T0))
+            echo "RESULT gl=$GL conc=$C frames=$N seconds=$DT per_frame=$(python3 -c "print(round($DT/$N,2))")"
+          done
