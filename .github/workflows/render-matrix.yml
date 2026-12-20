@@ -1,0 +1,209 @@
+name: render
+
+# Parallel Remotion render: matrix chunks on separate runners, then
+# concat (+ optional audio mux) with ffprobe verification.
+#
+# Trigger either way:
+#   1. workflow_dispatch (GitHub UI / API) — inputs override the file.
+#   2. push to main changing render-request.json — the file is the config.
+# Chunks render muted; audio is muxed once in join (no chunk seams).
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition: { description: "Composition id", default: "" }
+      entry: { description: "Entry point", default: "" }
+      total_frames: { description: "Total frames", default: "" }
+      parts: { description: "Parallel chunks (1-20, default 10)", default: "" }
+      concurrency: { description: "Chrome instances per job (default 4)", default: "" }
+      crf: { description: "H.264 CRF (default 18)", default: "" }
+      scale: { description: "Scale (1 = composition size)", default: "" }
+      preset: { description: "x264 preset", default: "" }
+      audio_path: { description: "Audio file in repo to mux (optional)", default: "" }
+      assets_url: { description: "https zip of public/ assets (optional)", default: "" }
+      output_name: { description: "Output artifact/file name", default: "" }
+  push:
+    branches: [main, render-pipeline]
+    paths: ["render-request.json"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  NODE_OPTIONS: --max-old-space-size=12288
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      parts_actual: ${{ steps.plan.outputs.parts_actual }}
+      composition: ${{ steps.plan.outputs.composition }}
+      entry: ${{ steps.plan.outputs.entry }}
+      total_frames: ${{ steps.plan.outputs.total_frames }}
+      concurrency: ${{ steps.plan.outputs.concurrency }}
+      crf: ${{ steps.plan.outputs.crf }}
+      scale: ${{ steps.plan.outputs.scale }}
+      preset: ${{ steps.plan.outputs.preset }}
+      audio_path: ${{ steps.plan.outputs.audio_path }}
+      assets_url: ${{ steps.plan.outputs.assets_url }}
+      output_name: ${{ steps.plan.outputs.output_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        env:
+          INPUT_COMPOSITION: ${{ inputs.composition }}
+          INPUT_ENTRY: ${{ inputs.entry }}
+          INPUT_TOTAL_FRAMES: ${{ inputs.total_frames }}
+          INPUT_PARTS: ${{ inputs.parts }}
+          INPUT_CONCURRENCY: ${{ inputs.concurrency }}
+          INPUT_CRF: ${{ inputs.crf }}
+          INPUT_SCALE: ${{ inputs.scale }}
+          INPUT_PRESET: ${{ inputs.preset }}
+          INPUT_AUDIO_PATH: ${{ inputs.audio_path }}
+          INPUT_ASSETS_URL: ${{ inputs.assets_url }}
+          INPUT_OUTPUT_NAME: ${{ inputs.output_name }}
+        run: node scripts/plan.mjs
+
+  render:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Cache node_modules + Remotion Chrome
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            node_modules
+            ~/.cache/remotion
+          key: ${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
+
+      - name: Install dependencies
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
+
+      - name: Fetch binary assets (optional)
+        if: needs.prepare.outputs.assets_url != ''
+        env:
+          ASSETS_URL: ${{ needs.prepare.outputs.assets_url }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o /tmp/assets.zip "$ASSETS_URL"
+          mkdir -p public
+          unzip -o -q /tmp/assets.zip -d public
+          find public -type f | head -50
+
+      - name: Ensure Chrome headless shell
+        run: npx remotion browser ensure
+
+      - name: Render chunk ${{ matrix.pad }} (frames ${{ matrix.frames }})
+        env:
+          ENTRY: ${{ needs.prepare.outputs.entry }}
+          COMPOSITION: ${{ needs.prepare.outputs.composition }}
+          CRF: ${{ needs.prepare.outputs.crf }}
+          SCALE: ${{ needs.prepare.outputs.scale }}
+          PRESET: ${{ needs.prepare.outputs.preset }}
+          CONCURRENCY: ${{ needs.prepare.outputs.concurrency }}
+          FRAMES: ${{ matrix.frames }}
+          PAD: ${{ matrix.pad }}
+        run: |
+          set -uo pipefail
+          nproc; free -g | head -2; df -h . | tail -1
+          mkdir -p out
+          for attempt in 1 2; do
+            echo "== attempt $attempt chunk $PAD frames $FRAMES =="
+            if npx remotion render "$ENTRY" "$COMPOSITION" "out/seg_${PAD}.mp4" \
+                --codec h264 --crf "$CRF" --scale "$SCALE" \
+                --x264-preset "$PRESET" --concurrency "$CONCURRENCY" \
+                --gl swangle --image-format jpeg --jpeg-quality 92 \
+                --timeout 600000 --muted --frames "$FRAMES"; then
+              break
+            fi
+            [ "$attempt" = 2 ] && { echo "chunk $PAD failed twice"; exit 1; }
+            sleep 10
+          done
+          ls -lh "out/seg_${PAD}.mp4"
+          ffprobe -v error -select_streams v:0 \
+            -show_entries stream=width,height,r_frame_rate,nb_frames \
+            -of default=nw=1 "out/seg_${PAD}.mp4"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seg-${{ matrix.pad }}
+          path: out/seg_${{ matrix.pad }}.mp4
+          if-no-files-found: error
+          retention-days: 7
+
+  join:
+    needs: [prepare, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: segs
+          pattern: seg-*
+          merge-multiple: true
+
+      - name: Concat, mux audio, verify
+        env:
+          PARTS: ${{ needs.prepare.outputs.parts_actual }}
+          TOTAL: ${{ needs.prepare.outputs.total_frames }}
+          AUDIO_PATH: ${{ needs.prepare.outputs.audio_path }}
+          OUTPUT_NAME: ${{ needs.prepare.outputs.output_name }}
+          ASSETS_URL: ${{ needs.prepare.outputs.assets_url }}
+        run: |
+          set -euo pipefail
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          ls -lh segs
+          count=$(ls segs/seg_*.mp4 | wc -l)
+          echo "chunks: $count / $PARTS"
+          [ "$count" = "$PARTS" ] || { echo "missing chunks"; exit 1; }
+          : > list.txt
+          for f in $(ls segs/seg_*.mp4 | sort); do
+            echo "file '$(pwd)/$f'" >> list.txt
+          done
+          cat list.txt
+          mkdir -p out
+          ffmpeg -y -v error -f concat -safe 0 -i list.txt -c copy out/video.mp4
+          if [ -n "$ASSETS_URL" ]; then
+            curl -fsSL --retry 3 -o /tmp/assets.zip "$ASSETS_URL"
+            mkdir -p public && unzip -o -q /tmp/assets.zip -d public
+          fi
+          if [ -n "$AUDIO_PATH" ]; then
+            test -f "$AUDIO_PATH" || { echo "audio not found: $AUDIO_PATH"; exit 1; }
+            ffmpeg -y -v error -i out/video.mp4 -i "$AUDIO_PATH" \
+              -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k \
+              -shortest "out/${OUTPUT_NAME}.mp4"
+          else
+            cp out/video.mp4 "out/${OUTPUT_NAME}.mp4"
+          fi
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames \
+            -show_entries format=duration,size -of default=nw=1 "out/${OUTPUT_NAME}.mp4"
+          ls -lh "out/${OUTPUT_NAME}.mp4"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.prepare.outputs.output_name }}
+          path: out/${{ needs.prepare.outputs.output_name }}.mp4
+          if-no-files-found: error
+          retention-days: 14
