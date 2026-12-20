@@ -86,14 +86,18 @@ jobs:
           node-version: "22"
           cache: npm
 
-      - name: Cache node_modules + Remotion Chrome
+      # Restore-only + explicit save below: actions/cache post-save is
+      # skipped when the job fails, which left every run cold/installing.
+      - name: Restore node_modules + Remotion Chrome
         id: cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: |
             node_modules
             ~/.cache/remotion
           key: ${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-node22-
 
       - name: Install dependencies
         if: steps.cache.outputs.cache-hit != 'true'
@@ -110,12 +114,19 @@ jobs:
           unzip -o -q /tmp/assets.zip -d public
           find public -type f | head -50
 
-      - name: Install ffmpeg (ffprobe for chunk verify)
-        run: |
-          command -v ffprobe >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
-          ffprobe -version | head -1
-      - name: Ensure Chrome headless shell
+      - name: Ensure Chrome headless shell (cached in node_modules)
         run: npx remotion browser ensure
+
+      # Save cache even if render later fails, so next run has no install.
+      # Only chunk 00 saves to avoid 10 parallel cache-upload collisions.
+      - name: Save node_modules + Chrome cache
+        if: always() && steps.cache.outputs.cache-hit != 'true' && matrix.idx == 0
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            node_modules
+            ~/.cache/remotion
+          key: ${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
 
       - name: Render chunk ${{ matrix.pad }} (frames ${{ matrix.frames }})
         env:
@@ -144,7 +155,7 @@ jobs:
             sleep 10
           done
           ls -lh "out/seg_${PAD}.mp4"
-          ffprobe -v error -select_streams v:0 \
+          npx remotion ffprobe -v error -select_streams v:0 \
             -show_entries stream=width,height,r_frame_rate,nb_frames \
             -of default=nw=1 "out/seg_${PAD}.mp4"
 
@@ -162,6 +173,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Restore node_modules (bundled ffmpeg, no apt install)
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            node_modules
+            ~/.cache/remotion
+          key: ${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-node22-
+
+      - name: Install only if cache cold
+        run: |
+          test -x node_modules/.bin/remotion || npm ci --no-audit --no-fund
+          npx remotion ffmpeg -version | head -1
+
       - uses: actions/download-artifact@v4
         with:
           path: segs
@@ -177,7 +207,7 @@ jobs:
           ASSETS_URL: ${{ needs.prepare.outputs.assets_url }}
         run: |
           set -euo pipefail
-          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          FFMPEG='npx remotion ffmpeg'; FFPROBE='npx remotion ffprobe'
           ls -lh segs
           count=$(ls segs/seg_*.mp4 | wc -l)
           echo "chunks: $count / $PARTS"
@@ -188,20 +218,20 @@ jobs:
           done
           cat list.txt
           mkdir -p out
-          ffmpeg -y -v error -f concat -safe 0 -i list.txt -c copy out/video.mp4
+          $FFMPEG -y -v error -f concat -safe 0 -i list.txt -c copy out/video.mp4
           if [ -n "$ASSETS_URL" ]; then
             curl -fsSL --retry 3 -o /tmp/assets.zip "$ASSETS_URL"
             mkdir -p public && unzip -o -q /tmp/assets.zip -d public
           fi
           if [ -n "$AUDIO_PATH" ]; then
             test -f "$AUDIO_PATH" || { echo "audio not found: $AUDIO_PATH"; exit 1; }
-            ffmpeg -y -v error -i out/video.mp4 -i "$AUDIO_PATH" \
+            $FFMPEG -y -v error -i out/video.mp4 -i "$AUDIO_PATH" \
               -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k \
               -shortest "out/${OUTPUT_NAME}.mp4"
           else
             cp out/video.mp4 "out/${OUTPUT_NAME}.mp4"
           fi
-          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames \
+          $FFPROBE -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames \
             -show_entries format=duration,size -of default=nw=1 "out/${OUTPUT_NAME}.mp4"
           ls -lh "out/${OUTPUT_NAME}.mp4"
 
