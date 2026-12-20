@@ -9,5 +9,6 @@
   "preset": "veryfast",
   "audio_path": "",
   "assets_url": "",
-  "output_name": "render-test"
+  "output_name": "render-test",
+  "note": "render-matrix test 2026-12-20"
 }
