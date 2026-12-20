@@ -16,7 +16,7 @@ const Root: React.FC = () => (
     <Composition
       id="RenderTest"
       component={RenderTest}
-      durationInFrames={90}
+      durationInFrames={300}
       fps={30}
       width={1080}
       height={1920}

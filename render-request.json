@@ -1,14 +1,14 @@
 {
   "composition": "RenderTest",
   "entry": "src/index.tsx",
-  "total_frames": 30,
+  "total_frames": 300,
   "parts": 10,
   "concurrency": 4,
-  "crf": 18,
+  "crf": 23,
   "scale": 1,
   "preset": "veryfast",
   "audio_path": "",
   "assets_url": "",
-  "output_name": "render-test",
-  "note": "render-matrix test retry after lock fix 2026-12-20"
+  "output_name": "render-test-10s",
+  "note": "light 10s test 2026-12-20 no-install optimized"
 }
