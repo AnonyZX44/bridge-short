@@ -1,14 +1,14 @@
 {
-  "composition": "RenderTest",
+  "composition": "OtwTeleport",
   "entry": "src/index.tsx",
-  "total_frames": 300,
+  "total_frames": 2700,
   "parts": 10,
   "concurrency": 4,
-  "crf": 23,
+  "crf": 18,
   "scale": 1,
   "preset": "veryfast",
   "audio_path": "",
   "assets_url": "",
-  "output_name": "render-test-10s",
-  "note": "optimized workflow e2e test 2026-12-20 21:59 WIB"
+  "output_name": "otw-teleport",
+  "note": "OTW Teleport final 60s 45fps muted chunks, master mux after download"
 }
