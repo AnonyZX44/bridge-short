@@ -10,5 +10,5 @@
   "audio_path": "",
   "assets_url": "",
   "output_name": "render-test",
-  "note": "render-matrix test 2026-12-20"
+  "note": "render-matrix test retry after lock fix 2026-12-20"
 }
