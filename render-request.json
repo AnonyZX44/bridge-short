@@ -1,0 +1,13 @@
+{
+  "composition": "RenderTest",
+  "entry": "src/index.tsx",
+  "total_frames": 30,
+  "parts": 10,
+  "concurrency": 4,
+  "crf": 18,
+  "scale": 1,
+  "preset": "veryfast",
+  "audio_path": "",
+  "assets_url": "",
+  "output_name": "render-test"
+}
