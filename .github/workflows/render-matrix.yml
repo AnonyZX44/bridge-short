@@ -110,6 +110,10 @@ jobs:
           unzip -o -q /tmp/assets.zip -d public
           find public -type f | head -50
 
+      - name: Install ffmpeg (ffprobe for chunk verify)
+        run: |
+          command -v ffprobe >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          ffprobe -version | head -1
       - name: Ensure Chrome headless shell
         run: npx remotion browser ensure
 
