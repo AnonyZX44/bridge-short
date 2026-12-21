@@ -1,7 +1,7 @@
 {
-  "composition": "DailyReward1000",
+  "composition": "LampuTakutGelap",
   "entry": "src/index.tsx",
-  "total_frames": 2250,
+  "total_frames": 1860,
   "parts": 10,
   "concurrency": 4,
   "crf": 18,
@@ -9,6 +9,6 @@
   "preset": "veryfast",
   "audio_path": "",
   "assets_url": "",
-  "output_name": "daily-reward-1000",
-  "note": "Daily Reward Hari ke-1000 final 75s 30fps muted chunks, Ghaisan master mux after download"
+  "output_name": "lampu-takut-gelap",
+  "note": "Lampu Jalan Terakhir Takut Gelap 62s 30fps muted chunks, Ghaisan master mux after download"
 }
