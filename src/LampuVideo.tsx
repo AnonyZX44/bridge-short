@@ -860,6 +860,17 @@ function Kampung({t,lit}:{t:number;lit:number}){
     <Glb name="pos-ronda" p={[7.1,0,-10.8]} s={0.8} ry={-0.12}/>
     <Glb name="pohon-rindang" p={[-6.6,0,-8.6]} s={0.8}/>
     <Glb name="pohon-rindang" p={[6.7,0,-8.8]} s={0.76}/>
+    {/* FULL BLENDER WORLD (saved .blend): jalan, pagar, bunting, tiang kabel, kendaraan parkir berjarak */}
+    <Glb name="jalan-kampung" p={[0,0.03,-3.4]} s={1.35}/>
+    <Glb name="pagar-pot" p={[-4.6,0,-9.8]} s={1.15}/>
+    <Glb name="pagar-pot" p={[4.8,0,-9.8]} s={1.15}/>
+    <Glb name="bunting-lampu" p={[0,6.9,-8.2]} s={1.25}/>
+    <Glb name="tiang-listrik-kabel" p={[6.1,0,-8.4]} s={0.92}/>
+    <Glb name="sepeda" p={[5.9,0,-4.9]} s={0.9} ry={0.35}/>
+    <Glb name="motor-bebek" p={[-6.1,0,-4.7]} s={0.9} ry={-0.3}/>
+    <Glb name="angkringan" p={[-3.35,0,-7.4]} s={0.92}/>
+    <Glb name="lampu-jalan-hero" p={[-6.4,0,-5.4]} s={0.82}/>
+    <Glb name="lampu-jalan-hero" p={[6.6,0,-5.4]} s={0.82} ry={3.14}/>
     {/* lit windows glow (fade with blackout) */}
     {[[-9.8,3.4],[0.4,3.6],[10.2,3.4],[-6.9,2.8],[7.1,2.9]].map(([x,y],i)=>
       <mesh key={i} position={[x,y,-12.4]}><planeGeometry args={[2.6,2.2]}/>
