@@ -865,12 +865,7 @@ function Kampung({t,lit}:{t:number;lit:number}){
     <Glb name="pagar-pot" p={[-4.6,0,-9.8]} s={1.15}/>
     <Glb name="pagar-pot" p={[4.8,0,-9.8]} s={1.15}/>
     <Glb name="bunting-lampu" p={[0,6.9,-8.2]} s={1.25}/>
-    <Glb name="tiang-listrik-kabel" p={[6.1,0,-8.4]} s={0.92}/>
-    <Glb name="sepeda" p={[5.9,0,-4.9]} s={0.9} ry={0.35}/>
-    <Glb name="motor-bebek" p={[-6.1,0,-4.7]} s={0.9} ry={-0.3}/>
     <Glb name="angkringan" p={[-3.35,0,-7.4]} s={0.92}/>
-    <Glb name="lampu-jalan-hero" p={[-6.4,0,-5.4]} s={0.82}/>
-    <Glb name="lampu-jalan-hero" p={[6.6,0,-5.4]} s={0.82} ry={3.14}/>
     {/* lit windows glow (fade with blackout) */}
     {[[-9.8,3.4],[0.4,3.6],[10.2,3.4],[-6.9,2.8],[7.1,2.9]].map(([x,y],i)=>
       <mesh key={i} position={[x,y,-12.4]}><planeGeometry args={[2.6,2.2]}/>
@@ -911,9 +906,9 @@ function Kampung({t,lit}:{t:number;lit:number}){
           c={['#FF5A8A','#FFD93B','#35E0E6','#FFFFFF'][i]} r={[0,Math.sin(t*2.2+i)*0.14,0]}/>)}
     </group>
     {[-3.9,-2.6,3.1,4.2].map((x,i)=><group key={i} position={[x,0,2.6]}>
-      <mesh position={[0,0.3,0]} castShadow><cylinderGeometry args={[0.4,0.32,0.6,12]}/>
+      <mesh position={[0,0.3,0]} castShadow><cylinderGeometry args={[0.26,0.21,0.4,12]}/>
         <meshStandardMaterial color={i%2?'#2E7D9E':'#C65B39'}/></mesh>
-      <Sph p={[0,0.82,0]} s={[0.5,0.46,0.5]} c="#26543C"/>
+      <Sph p={[0,0.58,0]} s={[0.34,0.32,0.34]} c="#26543C"/>
       {[-0.22,0.2].map((dx,j)=><Sph key={j} p={[dx,1.12,0.3]} s={[0.13,0.13,0.13]}
         c={j?'#FFD93B':'#FF5A8A'}/>)}
     </group>)}
@@ -929,7 +924,7 @@ function Kampung({t,lit}:{t:number;lit:number}){
 const Angkringan=({t,pedagangArm}:{t:number;pedagangArm:number})=>(
   <group position={[1.15,0,0]}>
     <Stall p={[-4.15,0,-6.3]} sign="ANGKRINGAN" bg="#7A2E2E" awning="#2E6B8A"/>
-    <Bean p={[-4.55,0,-7.6]} def={beanAt(CAST.pedagangN,'delighted',pedagangArm)} h={3.55}/>
+    <Bean p={[-4.55,0,-7.6]} def={beanAt(CAST.pedagangN,'delighted',pedagangArm)} ry={0.7} h={3.55}/>
     <Ketel p={[-3.85,2.75,-5.55]} rz={-0.5+Math.sin(t*2.2)*0.14}/>
     {/* bangku + sate grill smoke */}
     {[-5.3,-3.1].map((x,i)=><group key={i} position={[x,0,-4.35]}>
@@ -976,89 +971,89 @@ function BeatScene({bi,t,lt}:{bi:number;t:number;lt:number}){
     {(bi===6||bi===7)&&<Ladder p={[-0.15,0,-2.3]} rz={-0.26}/>}
     {/* ===== Afriezza ===== */}
     {bi===0&&<group>
-      <Bean p={[-2.15,0,-3.55]} def={beanAt(CAST.afN,lt<0.8?'delighted':'alarmed',armHold(t))} h={3.85}/>
+      <Bean p={[-2.15,0,-3.55]} def={beanAt(CAST.afN,lt<0.8?'delighted':'alarmed',armHold(t))} ry={0.85} h={3.85}/>
       <Gelas p={[-1.55,2.35,-3.15]}/>
     </group>}
     {bi===1&&<group>
-      <Bean p={[lerp(-3.1,-1.25,seg(lt,0.4,5.2)),0,0.55]} def={beanAt(CAST.afN,'alarmed',armHold(t,2))}
+      <Bean p={[lerp(-3.1,-1.25,seg(lt,0.4,5.2)),0,0.55]} def={beanAt(CAST.afN,'alarmed',armHold(t,2))} ry={0.85}
         h={3.85} bob={walkBob(t)}/>
       <Senter p={[lerp(-3.1,-1.25,seg(lt,0.4,5.2))+0.72,2.5,0.95]} rz={Math.sin(t*1.7)*0.22}/>
     </group>}
     {bi>=2&&bi<=5&&<group>
       <Bean p={[-1.35,0,0.35]} def={beanAt(CAST.afN,bi===5?'awe':bi===2?'serious':'alarmed',
-        bi===5?armPoint(t):armHold(t,2))} h={3.85}/>
+        bi===5?armPoint(t):armHold(t,2))} ry={0.85} h={3.85}/>
       <Senter p={[-0.62,2.55,0.75]} rz={bi>=3?0.72:Math.sin(t*1.7)*0.25}/>
     </group>}
     {bi===6&&<group>{/* climbing ladder */}
       <Bean p={[lerp(-0.05,0.58,seg(lt,0.6,4.2)),lerp(0.3,2.3,seg(lt,0.6,4.2)),-2.0]}
-        def={beanAt(CAST.afN,'serious',armWork(t,3))} h={3.7}/>
+        def={beanAt(CAST.afN,'serious',armWork(t,3))} ry={0.9} h={3.7}/>
     </group>}
     {bi===7&&<group>{/* on ladder, hand to cable box */}
-      <Bean p={[0.58,2.3,-2.0]} def={beanAt(CAST.afN,lt<3?'serious':'delighted',armPoint(t))} h={3.7}/>
+      <Bean p={[0.58,2.3,-2.0]} def={beanAt(CAST.afN,lt<3?'serious':'delighted',armPoint(t))} ry={0.85} h={3.7}/>
       {lt>=2.6&&<Sparks p={[1.0,4.62,-2.8]} t={t} on={false}/>}
     </group>}
     {(bi===8||bi===9)&&<group>
-      <Bean p={[-0.9,0,0.5]} def={beanAt(CAST.afN,'delighted',bi===9?armPoint(t):armWork(t,4))} h={3.85}
+      <Bean p={[-0.9,0,0.5]} def={beanAt(CAST.afN,'delighted',bi===9?armPoint(t):armWork(t,4))} ry={0.85} h={3.85}
         bob={bi===9?Math.abs(Math.sin(t*4.4))*0.09:0}/>
       {bi===8&&<Candle p={[-0.18,2.3,0.9]} t={t}/>}
     </group>}
     {/* ===== Adik ===== */}
-    {bi===0&&<Bean p={[-0.95,0,-3.3]} def={beanAt(CAST.adikN,lt<0.8?'delighted':'alarmed',armWork(t,5))} h={2.65}/>}
-    {bi===1&&<Bean p={[lerp(-2.2,-0.35,seg(lt,0.4,5.2)),0,1.15]} def={beanAt(CAST.adikN,'alarmed',armHold(t,5))}
+    {bi===0&&<Bean p={[-0.95,0,-3.3]} def={beanAt(CAST.adikN,lt<0.8?'delighted':'alarmed',armWork(t,5))} ry={0.62} h={2.65}/>}
+    {bi===1&&<Bean p={[lerp(-2.2,-0.35,seg(lt,0.4,5.2)),0,1.15]} def={beanAt(CAST.adikN,'alarmed',armHold(t,5))} ry={0.62}
       h={2.65} bob={walkBob(t,2)}/>}
     {bi>=2&&bi<=6&&<group>
       <Bean p={[0.15,0,1.05]} def={beanAt(CAST.adikN,bi===5?'delighted':'alarmed',
-        bi===5?armWork(t,5):armHold(t,5))} h={2.65} bob={bi===5?Math.abs(Math.sin(t*6))*0.12:0}/>
+        bi===5?armWork(t,5):armHold(t,5))} ry={0.62} h={2.65} bob={bi===5?Math.abs(Math.sin(t*6))*0.12:0}/>
       {bi===6&&<Senter p={[0.78,1.95,1.4]} rz={0.85}/>}
     </group>}
     {bi===7&&<group>
-      <Bean p={[0.3,0,0.7]} def={beanAt(CAST.adikN,lt<2.8?'alarmed':'delighted',armHold(t,5))} h={2.65}/>
+      <Bean p={[0.3,0,0.7]} def={beanAt(CAST.adikN,lt<2.8?'alarmed':'delighted',armHold(t,5))} ry={0.62} h={2.65}/>
       {lt>=2.8&&<Cat p={[0.32,1.85,1.15]} s={0.8} shiver={0.25}/>}
     </group>}
     {bi===8&&<group>
-      <Bean p={[0.55,0,0.85]} def={beanAt(CAST.adikN,'delighted',armHold(t,5))} h={2.65}/>
+      <Bean p={[0.55,0,0.85]} def={beanAt(CAST.adikN,'delighted',armHold(t,5))} ry={0.62} h={2.65}/>
       <Cat p={[0.57,1.8,1.3]} s={0.8} shiver={0.1}/>
     </group>}
     {bi===9&&<group>{/* duduk bangku, kucing tidur di pangkuan */}
       <B p={[1.9,0.78,-0.7]} s={[1.7,0.18,0.65]} c="#8A5A33"/>
       {[-0.65,0.65].map(dx=><B key={dx} p={[1.9+dx,0.36,-0.7]} s={[0.18,0.72,0.55]} c="#6B4226"/>)}
-      <Bean p={[1.9,0.82,-0.75]} def={beanAt(CAST.adikN,'delighted',armHold(t,5))} h={2.5}/>
+      <Bean p={[1.9,0.82,-0.75]} def={beanAt(CAST.adikN,'delighted',armHold(t,5))} ry={0.62} h={2.5}/>
       <Cat p={[1.92,2.15,-0.25]} s={0.78} sleep/>
     </group>}
     {/* ===== Ibu ===== */}
     {bi===0&&<group>
-      <Bean p={[3.35,0,-3.9]} def={beanAt(CAST.ibuN,lt<0.8?'delighted':'alarmed',armHold(t,7))} h={3.65}/>
+      <Bean p={[3.35,0,-3.9]} def={beanAt(CAST.ibuN,lt<0.8?'delighted':'alarmed',armHold(t,7))} ry={-0.78} h={3.65}/>
       <Belanja p={[4.05,1.9,-3.5]} s={0.85}/>
     </group>}
     {bi>=1&&bi<=5&&<group>
-      <Bean p={[-3.15,0,-0.55]} def={beanAt(CAST.ibuN,bi===5?'delighted':'serious',armHold(t,7))} h={3.65}/>
+      <Bean p={[-3.15,0,-0.55]} def={beanAt(CAST.ibuN,bi===5?'delighted':'serious',armHold(t,7))} ry={-0.78} h={3.65}/>
       <Candle p={[-2.5,2.35,-0.15]} t={t}/>
     </group>}
     {(bi===6||bi===7)&&<group>{/* pegangi tangga */}
-      <Bean p={[-0.75,0,-1.75]} def={beanAt(CAST.ibuN,'serious',armPoint(t))} h={3.65}/>
+      <Bean p={[-0.75,0,-1.75]} def={beanAt(CAST.ibuN,'serious',armPoint(t))} ry={-0.78} h={3.65}/>
     </group>}
     {(bi===8||bi===9)&&<group>
-      <Bean p={[-2.9,0,-0.35]} def={beanAt(CAST.ibuN,'delighted',armHold(t,7))} h={3.65}/>
+      <Bean p={[-2.9,0,-0.35]} def={beanAt(CAST.ibuN,'delighted',armHold(t,7))} ry={-0.78} h={3.65}/>
       <Candle p={[-2.25,2.35,0.05]} t={t}/>
     </group>}
     {/* ===== NPCs: selalu kerja, stagger depth ===== */}
-    <Bean p={[-3.05,0,-4.15]} def={beanAt(CAST.pembeliN,'delighted',armWork(t,9))} h={3.6}/>
+    <Bean p={[-3.05,0,-4.15]} def={beanAt(CAST.pembeliN,'delighted',armWork(t,9))} ry={-0.85} h={3.6}/>
     <Gelas p={[-2.5,2.2,-3.8]}/>
     <group>
       <Bean p={[rondaX,0,rondaZ]} def={beanAt(CAST.rondaN,bi===4?'alarmed':'serious',
-        bi===6||bi===7?armPoint(t):armWork(t,11))} h={3.7} bob={bi===2?walkBob(t,4):0}/>
+        bi===6||bi===7?armPoint(t):armWork(t,11))} ry={1.0} h={3.7} bob={bi===2?walkBob(t,4):0}/>
       {!(bi===6||bi===7)&&<Kentongan p={[rondaX+0.72,2.25,rondaZ+0.42]} rz={Math.sin(t*4.4)*0.3}/>}
     </group>
     {bi!==0&&<group>
-      <Bean p={[4.15,0,-5.6]} def={beanAt(hijabNPC('#2E9E6B','#1E7A46'),bi>=8?'delighted':'serious',armHold(t,13))} h={3.55}/>
+      <Bean p={[4.15,0,-5.6]} def={beanAt(hijabNPC('#2E9E6B','#1E7A46'),bi>=8?'delighted':'serious',armHold(t,13))} ry={-0.9} h={3.55}/>
       {bi>=8?<Candle p={[4.78,2.3,-5.2]} t={t}/>:<Belanja p={[4.85,1.85,-5.2]} s={0.85}/>}
     </group>}
     {/* anak sepeda lewat latar / berhenti pegang lilin */}
     {bi<8
       ? <group><group position={[sepedaX,0,-8.7]} scale={0.85}><Sepeda p={[0,0,0]} t={t}/></group>
-          <Bean p={[sepedaX-0.53,1.32,-8.7]} def={beanAt(CAST.anakN,'delighted',armHold(t,15))} h={2.45} shadow={false}/></group>
+          <Bean p={[sepedaX-0.53,1.32,-8.7]} def={beanAt(CAST.anakN,'delighted',armHold(t,15))} ry={1.05} h={2.45} shadow={false}/></group>
       : <group><Sepeda p={[-5.9,0,-6.9]} ry={0.25} t={t}/>
-          <Bean p={[-4.95,0,-5.5]} def={beanAt(CAST.anakN,'delighted',armHold(t,15))} h={2.6}/>
+          <Bean p={[-4.95,0,-5.5]} def={beanAt(CAST.anakN,'delighted',armHold(t,15))} ry={1.05} h={2.6}/>
           <Candle p={[-4.35,1.95,-5.1]} s={0.9} t={t}/></group>}
     {/* beat9: lilin berurutan sepanjang jalan */}
     {bi===8&&[-3.6,-1.8,0.2,2.2,3.9].map((x,i)=>
@@ -1086,16 +1081,16 @@ function Scene({t}:{t:number}){
   </>;
 }
 const CAMS:[V3,V3][]=[ // [pos, look] per beat, glide dir alternates
-  [[0.6,4.6,20.7],[0.2,4.1,-2.5]],
-  [[-0.7,4.2,20.3],[-0.5,3.7,-1.5]],
-  [[0.8,4.4,20.9],[0.1,4.0,-2.5]],
-  [[-0.5,4.9,19.7],[0.5,4.6,-2.5]],
-  [[0.4,5.4,19.3],[0.7,5.0,-2.8]],
-  [[-0.6,4.8,19.9],[0.4,4.5,-2.5]],
-  [[0.7,5.0,19.5],[0.5,4.7,-2.6]],
-  [[-0.4,4.9,19.7],[0.5,4.6,-2.6]],
-  [[0.6,4.5,20.7],[0.1,4.0,-2.5]],
-  [[0,4.4,20.5],[0.2,4.1,-2.5]],
+  [[0.6,4.6,23.1],[0.2,4.1,-2.5]],
+  [[-0.7,4.2,22.7],[-0.5,3.7,-1.5]],
+  [[0.8,4.4,23.3],[0.1,4.0,-2.5]],
+  [[-0.5,4.9,22.1],[0.5,4.6,-2.5]],
+  [[0.4,5.4,21.7],[0.7,5.0,-2.8]],
+  [[-0.6,4.8,22.3],[0.4,4.5,-2.5]],
+  [[0.7,5.0,21.9],[0.5,4.7,-2.6]],
+  [[-0.4,4.9,22.1],[0.5,4.6,-2.6]],
+  [[0.6,4.5,23.1],[0.1,4.0,-2.5]],
+  [[0,4.4,22.9],[0.2,4.1,-2.5]],
 ];
 function CamRig({bi,lt}:{bi:number;lt:number}){
   const {camera}=useThree();
@@ -1105,7 +1100,7 @@ function CamRig({bi,lt}:{bi:number;lt:number}){
     camera.position.set(pos[0]+dir*lerp(0.35,-0.35,u),pos[1]+Math.sin(u*Math.PI)*0.22,pos[2]-u*0.9);
     camera.up.set(0,1,0);
     camera.lookAt(look[0],look[1],look[2]);
-    (camera as THREE.PerspectiveCamera).fov=42;
+    (camera as THREE.PerspectiveCamera).fov=38;
     (camera as THREE.PerspectiveCamera).updateProjectionMatrix();
   },[bi,lt,camera]);
   return null;
@@ -1167,7 +1162,7 @@ function PostFX(){
     const mat=new THREE.ShaderMaterial({
       uniforms:{tCol:{value:rt.texture},tDep:{value:rt.depthTexture},
         uRes:{value:new THREE.Vector2(1080,1920)},uCInf:{value:4},
-        uFocus:{value:19},uNear:{value:0.1},uFar:{value:240}},
+        uFocus:{value:22},uNear:{value:0.1},uFar:{value:240}},
       vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.0,1.0);}',
       fragmentShader:POST_FRAG,depthTest:false,depthWrite:false});
     const quadScene=new THREE.Scene();
@@ -1260,7 +1255,7 @@ export const LampuTakutGelap:React.FC=()=>{
   },[ready]);
   return <AbsoluteFill style={{background:'#141B3D'}}>
     <ThreeCanvas width={1080} height={1920} shadows
-      camera={{position:[0.6,4.6,18.6],fov:42,near:0.1,far:240}}
+      camera={{position:[0.6,4.6,23.1],fov:38,near:0.1,far:240}}
       gl={{antialias:true}} dpr={1}>
       <Scene t={t}/>
     </ThreeCanvas>
