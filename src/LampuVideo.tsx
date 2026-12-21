@@ -1097,9 +1097,9 @@ function CamRig({bi,lt}:{bi:number;lt:number}){
   useEffect(()=>{
     const u=lt/(STARTS[bi+1]-STARTS[bi]), dir=bi%2?1:-1;
     const [pos,look]=CAMS[bi];
-    camera.position.set(pos[0]+dir*lerp(0.35,-0.35,u),pos[1]+Math.sin(u*Math.PI)*0.22,pos[2]-u*0.9);
+    camera.position.set(pos[0]+dir*lerp(1.15,-1.15,u),pos[1]+Math.sin(u*Math.PI)*0.45,pos[2]-u*2.3);
     camera.up.set(0,1,0);
-    camera.lookAt(look[0],look[1],look[2]);
+    camera.lookAt(look[0]+dir*lerp(-0.55,0.55,u),look[1]+Math.sin(u*Math.PI)*0.3,look[2]);
     (camera as THREE.PerspectiveCamera).fov=38;
     (camera as THREE.PerspectiveCamera).updateProjectionMatrix();
   },[bi,lt,camera]);
