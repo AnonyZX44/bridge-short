@@ -1081,16 +1081,16 @@ function Scene({t}:{t:number}){
   </>;
 }
 const CAMS:[V3,V3][]=[ // [pos, look] per beat, glide dir alternates
-  [[0.6,4.6,23.1],[0.2,4.1,-2.5]],
-  [[-0.7,4.2,22.7],[-0.5,3.7,-1.5]],
-  [[0.8,4.4,23.3],[0.1,4.0,-2.5]],
-  [[-0.5,4.9,22.1],[0.5,4.6,-2.5]],
-  [[0.4,5.4,21.7],[0.7,5.0,-2.8]],
-  [[-0.6,4.8,22.3],[0.4,4.5,-2.5]],
-  [[0.7,5.0,21.9],[0.5,4.7,-2.6]],
-  [[-0.4,4.9,22.1],[0.5,4.6,-2.6]],
-  [[0.6,4.5,23.1],[0.1,4.0,-2.5]],
-  [[0,4.4,22.9],[0.2,4.1,-2.5]],
+  [[0.6,4.6,22.5],[0.2,4.1,-2.5]],
+  [[-0.7,4.2,22.1],[-0.5,3.7,-1.5]],
+  [[0.8,4.4,22.7],[0.1,4.0,-2.5]],
+  [[-0.5,4.9,21.5],[0.5,4.6,-2.5]],
+  [[0.4,5.4,21.1],[0.7,5.0,-2.8]],
+  [[-0.6,4.8,21.7],[0.4,4.5,-2.5]],
+  [[0.7,5.0,21.3],[0.5,4.7,-2.6]],
+  [[-0.4,4.9,21.5],[0.5,4.6,-2.6]],
+  [[0.6,4.5,22.5],[0.1,4.0,-2.5]],
+  [[0,4.4,22.3],[0.2,4.1,-2.5]],
 ];
 function CamRig({bi,lt}:{bi:number;lt:number}){
   const {camera}=useThree();
@@ -1162,7 +1162,7 @@ function PostFX(){
     const mat=new THREE.ShaderMaterial({
       uniforms:{tCol:{value:rt.texture},tDep:{value:rt.depthTexture},
         uRes:{value:new THREE.Vector2(1080,1920)},uCInf:{value:4},
-        uFocus:{value:22},uNear:{value:0.1},uFar:{value:240}},
+        uFocus:{value:21.4},uNear:{value:0.1},uFar:{value:240}},
       vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.0,1.0);}',
       fragmentShader:POST_FRAG,depthTest:false,depthWrite:false});
     const quadScene=new THREE.Scene();
@@ -1255,7 +1255,7 @@ export const LampuTakutGelap:React.FC=()=>{
   },[ready]);
   return <AbsoluteFill style={{background:'#141B3D'}}>
     <ThreeCanvas width={1080} height={1920} shadows
-      camera={{position:[0.6,4.6,23.1],fov:38,near:0.1,far:240}}
+      camera={{position:[0.6,4.6,22.5],fov:38,near:0.1,far:240}}
       gl={{antialias:true}} dpr={1}>
       <Scene t={t}/>
     </ThreeCanvas>
