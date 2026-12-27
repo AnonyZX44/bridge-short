@@ -1,0 +1,52 @@
+name: render-vriziurus
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [render-pipeline]
+    paths: ["vriziurus/film.json", "vriziurus/trigger.txt"]
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: |
+          pip install --quiet numpy Pillow
+          which ffmpeg ffprobe gcc || sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg gcc
+          base64 -d vriziurus/engine/font/Anton-Regular.ttf.b64 > vriziurus/engine/font/Anton-Regular.ttf
+          nproc; free -g | head -2
+      - name: Cek
+        working-directory: vriziurus
+        run: python3 engine/render.py cek film.json
+      - name: Render film mutu tinggi
+        working-directory: vriziurus
+        run: |
+          for i in 1 2 3 4 5 6; do
+            out=$(python3 engine/render.py film film.json --batas 1500) && echo "$out" && break
+            echo "$out"
+            echo "$out" | grep -q LANJUTKAN || exit 1
+          done
+          ls -lh hasil/
+      - name: Verifikasi ffprobe
+        working-directory: vriziurus
+        run: |
+          for f in hasil/*.mp4; do ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration,size -of default=nw=1 "$f"; done
+          cat hasil/*-laporan.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vriziurus-rantang
+          path: |
+            vriziurus/hasil/*.mp4
+            vriziurus/hasil/*-laporan.json
+            vriziurus/hasil/*-lembar.jpg
+          if-no-files-found: error
+          retention-days: 14
