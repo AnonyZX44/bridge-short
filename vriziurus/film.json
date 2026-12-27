@@ -1,0 +1,421 @@
+{
+ "judul": "Rantang Mamah Nyasar",
+ "kostum": {
+  "Dimas": "A",
+  "Kak Sari": "A",
+  "Mamah": "A",
+  "Raka": "A"
+ },
+ "musik": "ceria",
+ "scene": [
+  {
+   "aksi": [
+    {
+     "benda": "rantang",
+     "jenis": "beri",
+     "ke": "Raka",
+     "t": "b1+0.6",
+     "tokoh": "Mamah"
+    },
+    {
+     "jenis": "lihat",
+     "ke": "rantang",
+     "t": "b2",
+     "tokoh": "Raka"
+    },
+    {
+     "hadap": "Raka",
+     "jenis": "lari",
+     "ke": [
+      1.15,
+      0.45
+     ],
+     "t": "b2+0.2",
+     "tokoh": "Dimas"
+    },
+    {
+     "jenis": "kaget",
+     "t": "b3+0.2",
+     "tokoh": "Raka"
+    }
+   ],
+   "baris": [
+    {
+     "emosi": "lembut",
+     "no": 1,
+     "teks": "Ka, anterin rantang ini ke Kak Sari ya.",
+     "tokoh": "Mamah",
+     "jeda": 0.05
+    },
+    {
+     "emosi": "yakin",
+     "no": 2,
+     "teks": "Siap, Mah. Lima menit sampai.",
+     "tokoh": "Raka",
+     "jeda": 0.05
+    },
+    {
+     "emosi": "semangat",
+     "no": 3,
+     "teks": "Ikut! Siapa tahu dapat jatah!",
+     "tokoh": "Dimas",
+     "jeda": 0.05
+    }
+   ],
+   "benda": [
+    {
+     "di": "Mamah:kanan",
+     "id": "rantang",
+     "jenis": "rantang"
+    }
+   ],
+   "lokasi": "RM4",
+   "tokoh": [
+    {
+     "emosi": "senang",
+     "nama": "Mamah",
+     "pos": [
+      -0.65,
+      0.1
+     ]
+    },
+    {
+     "emosi": "malas",
+     "nama": "Raka",
+     "pos": [
+      0.45,
+      0.3
+     ]
+    },
+    {
+     "emosi": "semangat",
+     "nama": "Dimas",
+     "pos": [
+      1.15,
+      -3.0
+     ]
+    }
+   ],
+   "waktu": "pagi",
+   "jeda_awal": 0.2
+  },
+  {
+   "aksi": [
+    {
+     "jenis": "jalan",
+     "ke": [
+      -0.55,
+      0.35
+     ],
+     "t": 0.0,
+     "tokoh": "Raka"
+    },
+    {
+     "jenis": "jalan",
+     "ke": [
+      0.55,
+      0.3
+     ],
+     "t": 0.1,
+     "tokoh": "Dimas"
+    },
+    {
+     "jenis": "tunjuk",
+     "ke": "rantang",
+     "t": "b5",
+     "tokoh": "Dimas"
+    },
+    {
+     "jenis": "geleng",
+     "t": "b6",
+     "tokoh": "Raka"
+    },
+    {
+     "jenis": "lari",
+     "ke": [
+      0.55,
+      1.5
+     ],
+     "t": "b6e",
+     "terus": true,
+     "tokoh": "Dimas"
+    },
+    {
+     "jenis": "lari",
+     "ke": [
+      -0.55,
+      1.5
+     ],
+     "t": "b6e+0.3",
+     "terus": true,
+     "tokoh": "Raka"
+    }
+   ],
+   "baris": [
+    {
+     "emosi": "licik",
+     "no": 4,
+     "teks": "Baunya enak. Intip dikit boleh?",
+     "tokoh": "Dimas",
+     "jeda": 0.05
+    },
+    {
+     "emosi": "tegas",
+     "no": 5,
+     "teks": "Nggak. Ini amanah, Dim.",
+     "tokoh": "Raka",
+     "jeda": 0.05
+    },
+    {
+     "emosi": "semangat",
+     "no": 6,
+     "teks": "Balapan sampai pos ronda!",
+     "tokoh": "Dimas",
+     "jeda": 0.05
+    }
+   ],
+   "benda": [
+    {
+     "di": "Raka:kanan",
+     "id": "rantang",
+     "jenis": "rantang"
+    }
+   ],
+   "lokasi": "GG1",
+   "tokoh": [
+    {
+     "emosi": "santai",
+     "nama": "Raka",
+     "pos": [
+      -0.55,
+      -4.2
+     ]
+    },
+    {
+     "emosi": "senang",
+     "nama": "Dimas",
+     "pos": [
+      0.55,
+      -4.5
+     ]
+    }
+   ],
+   "waktu": "siang",
+   "jeda_awal": 0.2
+  },
+  {
+   "aksi": [
+    {
+     "hadap": "Kak Sari",
+     "jenis": "lari",
+     "ke": [
+      0.05,
+      -0.55
+     ],
+     "t": 0.0,
+     "tokoh": "Raka"
+    },
+    {
+     "hadap": "Kak Sari",
+     "jenis": "lari",
+     "ke": [
+      0.95,
+      -0.25
+     ],
+     "t": 0.15,
+     "tokoh": "Dimas"
+    },
+    {
+     "benda": "rantang",
+     "jenis": "beri",
+     "ke": "Kak Sari",
+     "t": "b7+0.8",
+     "tokoh": "Raka"
+    },
+    {
+     "benda": "uang",
+     "jenis": "beri",
+     "ke": "Raka",
+     "t": "b8+0.7",
+     "tokoh": "Kak Sari"
+    },
+    {
+     "jenis": "sorak",
+     "t": "b9",
+     "tokoh": "Dimas"
+    }
+   ],
+   "baris": [
+    {
+     "emosi": "bangga",
+     "no": 7,
+     "teks": "Kak, rantang dari Mamah. Masih utuh!",
+     "tokoh": "Raka",
+     "jeda": 0.05
+    },
+    {
+     "emosi": "senang",
+     "no": 8,
+     "teks": "Bagus. Ini ongkos buat kalian.",
+     "tokoh": "Kak Sari",
+     "jeda": 0.05
+    },
+    {
+     "emosi": "semangat",
+     "no": 9,
+     "teks": "Yes! Seblak, kami datang!",
+     "tokoh": "Dimas",
+     "jeda": 0.05
+    }
+   ],
+   "benda": [
+    {
+     "di": "Raka:kanan",
+     "id": "rantang",
+     "jenis": "rantang"
+    },
+    {
+     "di": "Kak Sari:kiri",
+     "id": "uang",
+     "jenis": "uang"
+    }
+   ],
+   "lokasi": "GG2",
+   "tokoh": [
+    {
+     "nama": "Kak Sari",
+     "pos": [
+      -0.7,
+      -0.8
+     ],
+     "emosi": "datar"
+    },
+    {
+     "nama": "Raka",
+     "pos": [
+      0.9,
+      -3.2
+     ],
+     "emosi": "semangat"
+    },
+    {
+     "nama": "Dimas",
+     "pos": [
+      1.35,
+      -3.6
+     ],
+     "emosi": "senang"
+    }
+   ],
+   "waktu": "sore",
+   "jeda_awal": 0.2
+  },
+  {
+   "aksi": [
+    {
+     "hadap": "Mamah",
+     "jenis": "jalan",
+     "ke": [
+      0.45,
+      0.35
+     ],
+     "t": 0.0,
+     "tokoh": "Raka"
+    },
+    {
+     "hadap": "Mamah",
+     "jenis": "jalan",
+     "ke": [
+      1.15,
+      0.5
+     ],
+     "t": 0.1,
+     "tokoh": "Dimas"
+    },
+    {
+     "benda": "uang",
+     "jenis": "beri",
+     "ke": "Mamah",
+     "t": "b10+0.8",
+     "tokoh": "Raka"
+    },
+    {
+     "jenis": "tepuk_tangan",
+     "t": "b11",
+     "tokoh": "Mamah"
+    },
+    {
+     "jenis": "lompat",
+     "kali": 2,
+     "t": "b12",
+     "tokoh": "Dimas"
+    },
+    {
+     "jenis": "tertawa",
+     "t": "b12+0.5",
+     "tokoh": "Raka"
+    }
+   ],
+   "baris": [
+    {
+     "emosi": "bangga",
+     "no": 10,
+     "teks": "Mah, sampai. Ongkosnya buat Mamah aja.",
+     "tokoh": "Raka",
+     "jeda": 0.05
+    },
+    {
+     "emosi": "haru",
+     "no": 11,
+     "teks": "Anak Mamah memang bisa diandalkan.",
+     "tokoh": "Mamah",
+     "jeda": 0.05
+    },
+    {
+     "emosi": "kaget",
+     "no": 12,
+     "teks": "Terus seblakku gimana?!",
+     "tokoh": "Dimas",
+     "jeda": 0.05
+    }
+   ],
+   "benda": [
+    {
+     "di": "Raka:kanan",
+     "id": "uang",
+     "jenis": "uang"
+    }
+   ],
+   "jeda_akhir": 0.6,
+   "lokasi": "RM4",
+   "tokoh": [
+    {
+     "emosi": "senang",
+     "nama": "Mamah",
+     "pos": [
+      -0.65,
+      0.1
+     ]
+    },
+    {
+     "emosi": "bangga",
+     "nama": "Raka",
+     "pos": [
+      0.5,
+      -2.0
+     ]
+    },
+    {
+     "emosi": "senang",
+     "nama": "Dimas",
+     "pos": [
+      1.2,
+      -2.3
+     ]
+    }
+   ],
+   "waktu": "sore",
+   "jeda_awal": 0.2
+  }
+ ]
+}
