@@ -425,7 +425,7 @@ def campur(f, ss, out):
         t0 += s.N / FPS
     mu = Sr.musik(n, f.get("musik", "ceria"), r); e = np.convolve(np.abs(vo[::480]), np.ones(40) / 40, "same"); dk = np.interp(np.arange(n), np.arange(len(e)) * 480, 1 - .62 * np.clip(e / .03, 0, 1)); mu *= dk; q = min(n, int(1.2 * Sr.SR)); mu[-q:] *= np.linspace(1, 0, q)
     x = vo + fx * (.55 + .45 * dk) + mu; x = np.tanh(x * 1.1) / 1.1; tmp = str(out) + ".f32"; x.astype(np.float32).tofile(tmp)
-    u = subprocess.run(["ffmpeg", "-hide_banner", "-f", "f32le", "-ar", str(Sr.SR), "-ac", "1", "-i", tmp, "-af", "loudnorm=I=-14:TP=-1.5:LRA=9:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr; j = json.loads(u[u.rindex("{"):]); g = lambda k: j[k]
+    u = subprocess.run(["ffmpeg", "-hide_banner", "-f", "f32le", "-ar", str(Sr.SR), "-ac", "1", "-i", tmp, "-af", "loudnorm=I=-14:TP=-1.5:LRA=9:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr; j, _ = json.JSONDecoder().raw_decode(u[u.index("{"):]); g = lambda k: j[k]
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(Sr.SR), "-ac", "1", "-i", tmp, "-af", f"loudnorm=I=-14:TP=-1.5:LRA=9:measured_I={g('input_i')}:measured_TP={g('input_tp')}:measured_LRA={g('input_lra')}:measured_thresh={g('input_thresh')}:offset={g('target_offset')}:linear=true", "-ac", "2", "-ar", "48000", "-c:a", "pcm_s16le", str(out)], check=True); os.remove(tmp)
 
 
